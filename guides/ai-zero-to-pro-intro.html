@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI From Zero to Pro (Free 1-Page Intro · EN &amp; PT) — Mia's Corner</title>
+  <meta name="description" content="Start using ChatGPT, Claude, Gemini &amp; Grok in your browser today — free beginner introduction in English and Portuguese, plus our €2.99 Zero-to-Pro interactive course." />
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .guide-wrap { max-width: 900px; margin: 0 auto; padding: 36px 20px 80px; }
+    .lang-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .lang-switch { display: inline-flex; gap: 8px; background: rgba(15,23,42,0.85); border: 1px solid rgba(148,163,184,0.22); padding: 5px; border-radius: 999px; }
+    .lang-btn { border: none; background: transparent; color: #cbd5e1; padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .lang-btn.active { background: linear-gradient(135deg, #38bdf8, #a78bfa); color: #050810; }
+    .hero-card { background: linear-gradient(145deg, rgba(15,23,42,0.92), rgba(10,16,32,0.95)); border: 1px solid rgba(56,189,248,0.3); border-radius: 22px; overflow: hidden; margin-bottom: 28px; }
+    .hero-img { width: 100%; max-height: 310px; object-fit: cover; display: block; border-bottom: 1px solid rgba(148,163,184,0.18); }
+    .hero-body { padding: 28px; }
+    .hero-body h1 { margin: 8px 0 12px; font-size: clamp(26px, 4vw, 38px); line-height: 1.15; }
+    .hero-body p { color: #cbd5e1; font-size: 16.5px; margin: 0; }
+    .sec-box { background: rgba(15,23,42,0.82); border: 1px solid rgba(148,163,184,0.2); border-radius: 18px; padding: 26px; margin-bottom: 22px; }
+    .sec-box h2 { margin: 0 0 12px; font-size: 22px; color: #fff; }
+    .sec-box p { color: #cbd5e1; line-height: 1.65; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 14px; }
+    .mini-card { background: rgba(19,31,56,0.75); border: 1px solid rgba(148,163,184,0.18); border-radius: 14px; padding: 16px; }
+    .mini-card h3 { margin: 0 0 6px; font-size: 16px; color: #fff; }
+    .mini-card p { margin: 0; font-size: 14px; color: #cbd5e1; }
+    .diagram-box { background: #070d1a; border: 1px solid rgba(56,189,248,0.25); border-radius: 14px; padding: 14px; margin: 16px 0; text-align: center; overflow-x: auto; }
+    .diagram-box svg { max-width: 100%; height: auto; }
+    .prompt-sample { background: #060a14; border: 1px solid rgba(56,189,248,0.35); border-left: 4px solid #38bdf8; border-radius: 12px; padding: 14px 16px; font-family: ui-monospace, Consolas, monospace; font-size: 13.5px; color: #e0f2fe; margin-top: 12px; }
+    .course-cta { background: radial-gradient(circle at top right, rgba(251,191,36,0.16), transparent 60%), linear-gradient(145deg, #111b33, #0b1224); border: 1px solid rgba(251,191,36,0.45); border-radius: 22px; padding: 30px 26px; margin-top: 28px; }
+    .course-cta h2 { margin: 6px 0 10px; font-size: 25px; color: #fff; }
+    .course-cta ul { margin: 14px 0 22px; padding-left: 20px; color: #e2e8f0; line-height: 1.75; }
+    .cta-btn { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #090d16; font-weight: 800; padding: 14px 24px; border-radius: 999px; text-decoration: none; font-size: 15.5px; box-shadow: 0 10px 30px rgba(251,191,36,0.25); }
+    .cta-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .note-small { margin-top: 12px; font-size: 13px; color: #94a3b8; }
+    [data-lang="pt"] { display: none; }
+    body.pt [data-lang="en"] { display: none; }
+    body.pt [data-lang="pt"] { display: block; }
+    span[data-lang="en"] { display: inline; }
+    body.pt span[data-lang="en"] { display: none; }
+    body.pt span[data-lang="pt"] { display: inline; }
+  </style>
+</head>
+<body>
+  <div class="guide-wrap">
+    <div class="lang-bar">
+      <a href="../index.html" style="color:#7dd3fc;text-decoration:none;font-weight:700;">← Back to Mia's Corner</a>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">🇬🇧 English</button>
+        <button class="lang-btn" id="btn-pt" onclick="setLang('pt')">🇵🇹 Português</button>
+      </div>
+    </div>
+
+    <article class="hero-card">
+      <img class="hero-img" src="../assets/mia-hero.jpg" alt="Mia's Corner — AI From Zero to Pro Guide" />
+      <div class="hero-body">
+        <span class="pill amber">
+          <span data-lang="en">Free 1-Page Starter Guide · EN &amp; PT</span>
+          <span data-lang="pt">Guia Gratuito de 1 Página · PT &amp; EN</span>
+        </span>
+        <h1>
+          <span data-lang="en">New to AI? Start Using ChatGPT, Claude, Gemini &amp; Grok in 5 Minutes</span>
+          <span data-lang="pt">Novo na IA? Aprende a Usar ChatGPT, Claude, Gemini &amp; Grok em 5 Minutos</span>
+        </h1>
+        <p data-lang="en">A zero-jargon introduction for absolute beginners — how to pick the right free browser AI, write prompts that actually work, and see what comes next with AI Agents.</p>
+        <p data-lang="pt">Uma introdução sem jargão para quem começa do zero — como escolher a IA gratuita certa no browser, escrever prompts que funcionam mesmo, e o passo seguinte com Agentes de IA.</p>
+      </div>
+    </article>
+
+    <section class="sec-box">
+      <h2>
+        <span data-lang="en">1. Which Free Browser AI Should You Open?</span>
+        <span data-lang="pt">1. Qual IA Gratuita Deves Abrir no Browser?</span>
+      </h2>
+      <p data-lang="en">You don't need to install anything or pay €20/month to start. All four major assistants work free in your web browser:</p>
+      <p data-lang="pt">Não precisas de instalar nada nem pagar 20 €/mês para começar. As 4 grandes IAs funcionam grátis diretamente no browser:</p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h3>💬 ChatGPT (chatgpt.com)</h3>
+          <p data-lang="en">Best everyday all-rounder: quick emails, brainstorming, voice chat on your phone, and image ideas.</p>
+          <p data-lang="pt">O mais versátil no dia a dia: emails rápidos, ideias, modo voz no telemóvel e imagens.</p>
+        </div>
+        <div class="mini-card">
+          <h3>✍️ Claude (claude.ai)</h3>
+          <p data-lang="en">Best natural writing &amp; long PDFs: sounds less robotic, explains complex documents clearly.</p>
+          <p data-lang="pt">Melhor escrita natural e PDFs longos: soa menos robótico e explica documentos complexos com clareza.</p>
+        </div>
+        <div class="mini-card">
+          <h3>🌐 Gemini (gemini.google.com)</h3>
+          <p data-lang="en">Best for Google Workspace &amp; YouTube: connects to Gmail/Docs/Drive and summarizes huge files.</p>
+          <p data-lang="pt">Melhor para Google e YouTube: integra com Gmail/Docs/Drive e resume ficheiros enormes.</p>
+        </div>
+        <div class="mini-card">
+          <h3>⚡ Grok (grok.com)</h3>
+          <p data-lang="en">Best for live trends &amp; speed: real-time X/Twitter news, direct tone, and quick visual tests.</p>
+          <p data-lang="pt">Melhor para tempo real e rapidez: tendências em direto no X/Twitter, tom direto e testes rápidos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-box">
+      <h2>
+        <span data-lang="en">2. The 4-Part Prompt Formula (Instant Upgrade)</span>
+        <span data-lang="pt">2. A Fórmula de Prompt em 4 Partes (Melhoria Imediata)</span>
+      </h2>
+      <p data-lang="en">Most people get generic answers because they write 4-word requests. Use this simple visual recipe every time:</p>
+      <p data-lang="pt">A maioria recebe respostas genéricas porque escreve pedidos de 4 palavras. Usa sempre esta receita visual simples:</p>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 760 110" xmlns="http://www.w3.org/2000/svg">
+          <rect width="760" height="110" rx="12" fill="#0b1222"/>
+          <rect x="16" y="20" width="166" height="70" rx="10" fill="#172554" stroke="#38bdf8"/>
+          <text x="99" y="48" fill="#38bdf8" font-size="13" font-weight="800" text-anchor="middle">1. ROLE / PAPEL</text>
+          <text x="99" y="70" fill="#cbd5e1" font-size="11" text-anchor="middle">Who should AI act as?</text>
+          <text x="193" y="62" fill="#64748b" font-size="18" font-weight="800">+</text>
+
+          <rect x="206" y="20" width="166" height="70" rx="10" fill="#1e1b4b" stroke="#a78bfa"/>
+          <text x="289" y="48" fill="#a78bfa" font-size="13" font-weight="800" text-anchor="middle">2. GOAL / OBJETIVO</text>
+          <text x="289" y="70" fill="#cbd5e1" font-size="11" text-anchor="middle">Exact task to solve</text>
+          <text x="383" y="62" fill="#64748b" font-size="18" font-weight="800">+</text>
+
+          <rect x="396" y="20" width="166" height="70" rx="10" fill="#3b0764" stroke="#f472b6"/>
+          <text x="479" y="48" fill="#f472b6" font-size="13" font-weight="800" text-anchor="middle">3. CONTEXT</text>
+          <text x="479" y="70" fill="#cbd5e1" font-size="11" text-anchor="middle">Budget, time, audience</text>
+          <text x="573" y="62" fill="#64748b" font-size="18" font-weight="800">+</text>
+
+          <rect x="586" y="20" width="158" height="70" rx="10" fill="#064e3b" stroke="#34d399"/>
+          <text x="665" y="48" fill="#34d399" font-size="13" font-weight="800" text-anchor="middle">4. FORMAT</text>
+          <text x="665" y="70" fill="#cbd5e1" font-size="11" text-anchor="middle">Table, list, 100 words</text>
+        </svg>
+      </div>
+
+      <div class="prompt-sample" data-lang="en">
+        "Act as a friendly travel planner. Plan a 3-day Lisbon itinerary for 2 adults on a €200 budget who love viewpoints and local food. Return a clean day-by-day table with estimated costs."
+      </div>
+      <div class="prompt-sample" data-lang="pt">
+        "Atua como um guia de viagens simpático. Planeia um roteiro de 3 dias em Lisboa para 2 adultos com orçamento de 200 € que gostam de miradouros e comida local. Devolve uma tabela dia a dia com custos estimados."
+      </div>
+    </section>
+
+    <section class="course-cta">
+      <span class="pill amber">
+        <span data-lang="en">Want to Go From Zero to Advanced? · Symbolic €2.99</span>
+        <span data-lang="pt">Queres Ir do Zero ao Avançado? · Valor Simbólico €2,99</span>
+      </span>
+      <h2>
+        <span data-lang="en">AI From Zero to Pro — Complete Bilingual Mini-Course (EN + PT)</span>
+        <span data-lang="pt">IA do Zero ao Avançado — Mini-Curso Completo Bilingue (PT + EN)</span>
+      </h2>
+      <p data-lang="en" style="color:#cbd5e1;">If this 1-page intro helped you, we put together the complete step-by-step course — from everyday browser AI all the way to modern autonomous agents. We keep it at a symbolic <strong>€2.99</strong> so anyone can afford it while helping us keep building free tutorials and tools.</p>
+      <p data-lang="pt" style="color:#cbd5e1;">Se esta introdução de 1 página te ajudou, criámos o mini-curso completo passo a passo — do básico no browser até aos agentes autónomos modernos. Mantemos um valor simbólico de <strong>€2,99</strong> para ajudar toda a gente e permitir-nos continuar a criar tutoriais gratuitos.</p>
+
+      <ul data-lang="en">
+        <li><strong>6 Visual Modules (Interactive Offline Course + PDF-ready):</strong> Browser AIs (ChatGPT, Claude, Gemini, Grok), Files/Photos/Voice, Fact-Checking, and the big leap to AI Agents.</li>
+        <li><strong>Advanced Agent Section:</strong> Plain-English guide to <strong>Antigravity, Claude Code, OpenAI Codex, Grok &amp; Custom Bots</strong> — even if you've never coded before.</li>
+        <li><strong>50 Copy-Paste Daily Prompts (EN + PT):</strong> Ready for emails, study, business, content, and coding agents.</li>
+        <li><strong>Both Languages Included:</strong> Switch between English &amp; Portuguese with 1 click inside the course.</li>
+      </ul>
+      <ul data-lang="pt">
+        <li><strong>6 Módulos Visuais (Curso Interativo Offline + pronto para PDF):</strong> IAs no Browser (ChatGPT, Claude, Gemini, Grok), Ficheiros/Fotos/Voz, Evitar Alucinações e a passagem para Agentes de IA.</li>
+        <li><strong>Secção Avançada de Agentes:</strong> Guia claro sobre <strong>Antigravity, Claude Code, OpenAI Codex, Grok &amp; Bots</strong> — mesmo que nunca tenhas programado.</li>
+        <li><strong>50 Prompts Diários Prontos a Copiar (PT + EN):</strong> Para trabalho, estudo, negócios, conteúdos e agentes.</li>
+        <li><strong>Os 2 Idiomas Incluídos:</strong> Muda entre Português e Inglês com 1 clique dentro do curso.</li>
+      </ul>
+
+      <a class="cta-btn" href="https://miaaivirtual.gumroad.com/l/ai-zero-to-pro-course" target="_blank" rel="noopener noreferrer">
+        <span data-lang="en">Get the Complete Course (EN + PT) — €2.99 →</span>
+        <span data-lang="pt">Aceder ao Mini-Curso Completo (PT + EN) — €2,99 →</span>
+      </a>
+      <p class="note-small">
+        <span data-lang="en">Instant ZIP download via Gumroad (PayPal &amp; Card) · Works offline on PC, Mac &amp; Mobile.</span>
+        <span data-lang="pt">Download imediato em ZIP via Gumroad (PayPal &amp; Cartão) · Funciona offline no PC, Mac e Telemóvel.</span>
+      </p>
+    </section>
+  </div>
+
+  <script>
+    function setLang(l) {
+      document.body.classList.toggle('pt', l === 'pt');
+      document.getElementById('btn-en').classList.toggle('active', l === 'en');
+      document.getElementById('btn-pt').classList.toggle('active', l === 'pt');
+    }
+    if ((navigator.language || '').toLowerCase().startsWith('pt')) setLang('pt');
+  </script>
+</body>
+</html>
