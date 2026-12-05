@@ -338,14 +338,45 @@ document.querySelectorAll('.goal-chip').forEach((btn) => {
 });
 if (document.getElementById('finder-result')) renderStack('voice');
 
-/* ===== 7. One-Click Copy Buttons ===== */
-document.querySelectorAll('.copy-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const txt = btn.dataset.copy || btn.parentElement.querySelector('span')?.textContent || '';
-    navigator.clipboard.writeText(txt).then(() => {
-      const orig = btn.textContent;
-      btn.textContent = '✓ Copied!';
-      setTimeout(() => { btn.textContent = orig; }, 1600);
+/* ===== 7. Auto-Load Live Vlog Feed (data/feed.json updated by MiniAI) & One-Click Copy ===== */
+function bindCopyButtons(root = document) {
+  root.querySelectorAll('.copy-btn').forEach((btn) => {
+    if (btn.dataset.bound) return;
+    btn.dataset.bound = '1';
+    btn.addEventListener('click', () => {
+      const txt = btn.dataset.copy || btn.parentElement.querySelector('span')?.textContent || '';
+      navigator.clipboard.writeText(txt).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = '✓ Copied!';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
     });
   });
-});
+}
+bindCopyButtons();
+
+const vlogGrid = document.getElementById('vlog-grid');
+if (vlogGrid) {
+  fetch('data/feed.json?v=' + Math.floor(Date.now() / 60000))
+    .then((r) => (r.ok ? r.json() : null))
+    .then((feed) => {
+      if (!feed || !Array.isArray(feed.dispatches) || !feed.dispatches.length) return;
+      vlogGrid.innerHTML = feed.dispatches.slice(0, 6).map((d) => {
+        const safeCopy = String(d.fb_copy || '').replace(/"/g, '&quot;');
+        const ext = String(d.link || '').startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : '';
+        return `
+          <article class="card">
+            <div class="card-top"><span class="pill hot">${d.badge || 'AI Dispatch'}</span><span style="font-size:12px;color:#94a3b8;">${d.data || ''}</span></div>
+            <h3>${d.titulo || ''}</h3>
+            <p>${d.resumo || ''}</p>
+            <div class="card-foot">
+              <button class="copy-btn" type="button" data-copy="${safeCopy}">📋 Copy for Facebook</button>
+              <a href="${d.link || '#tutorials'}" ${ext} style="color:var(--accent);text-decoration:none;">${d.link_label || 'Read →'}</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+      bindCopyButtons(vlogGrid);
+    })
+    .catch(() => {});
+}
