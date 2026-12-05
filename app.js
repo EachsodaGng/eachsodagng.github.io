@@ -219,52 +219,103 @@ const chatInput = document.getElementById('chat-input');
 
 function miaReply(q) {
   const t = q.toLowerCase();
-  if (/voice|audio|narrat|eleven|sound|speech/.test(t)) {
+  const pt = /\b(ol[áa]|oi|melhor|ferramenta|gr[áa]tis|v[íi]deo|voz|m[úu]sica|viagem|secret[áa]ria|luz|como|come[çc]ar|ajuda|obrigad)\b/.test(t);
+  if (/\b(hi|hello|hey|ol[áa]|oi|boas|bom dia|boa noite)\b/.test(t) && t.length < 25) {
     return {
-      text: "For studio-grade voices and sound effects, my #1 pick is **ElevenLabs** — it takes 5 minutes to set up and sounds unbelievably natural.",
-      cta: 'Try ElevenLabs →',
-      url: 'https://try.elevenlabs.io/u1p0xesps2eb',
+      text: pt
+        ? "Olá! Sou a **Mia** ✨ Diz-me o que queres criar hoje (vozes IA, imagens/vídeo sem GPU, setup de secretária ou kit de viagem) e eu mostro-te o melhor caminho!"
+        : "Hey there! I'm **Mia** ✨ Tell me what you want to create or upgrade today — AI voices, no-GPU workflows, desk setups, or travel gear — and I'll point you right to it!",
+      ctas: [{ label: '⚡ Open AI Stack Finder', url: '#finder' }],
     };
   }
-  if (/comfy|gpu|image|workflow|flux|node/.test(t)) {
+  if (/voice|audio|narrat|eleven|sound|speech|voz|[áa]udio|locu[çc]/.test(t)) {
     return {
-      text: "Want pro AI image & video workflows without buying a pricey graphics card? Run **ComfyUI Cloud** right in your browser! I also wrote a quick beginner guide for it.",
-      cta: 'Open ComfyUI Cloud →',
-      url: 'https://www.comfy.org?via=mia-ai',
+      text: pt
+        ? "Para vozes ultra-realistas e efeitos sonoros em segundos, a minha escolha #1 é o **ElevenLabs** — tem plano grátis e soa completamente humano."
+        : "For studio-grade realistic voices and sound effects, my #1 pick is **ElevenLabs** — free tier to start and takes 5 minutes to set up.",
+      ctas: [
+        { label: '🎙️ Try ElevenLabs Free →', url: 'https://try.elevenlabs.io/u1p0xesps2eb' },
+        { label: '📘 5-Min Voice Guide', url: 'guides/elevenlabs-voice-guide.html' },
+      ],
     };
   }
-  if (/video|cinema|motion|higgs|reel|short/.test(t)) {
+  if (/comfy|gpu|image|workflow|flux|node|imagem|placa/.test(t)) {
     return {
-      text: "For smooth cinematic camera motion from a single image, **Higgsfield AI** is magic. Pair it with a clean still frame and watch it come alive!",
-      cta: 'Explore Higgsfield AI →',
-      url: 'https://higgsfield.ai?fpr=pedro-9f5ec1',
+      text: pt
+        ? "Queres correr workflows pro de imagem e vídeo sem comprar placa gráfica? Usa o **ComfyUI Cloud** direto no browser!"
+        : "Want pro AI image & video workflows without buying a pricey graphics card? Run **ComfyUI Cloud** right in your browser!",
+      ctas: [
+        { label: '🧩 Open ComfyUI Cloud →', url: 'https://www.comfy.org?via=mia-ai' },
+        { label: '📘 ComfyUI Guide', url: 'guides/comfyui-cloud-guide.html' },
+      ],
     };
   }
-  if (/desk|light|office|setup|lamp|monitor/.test(t)) {
+  if (/video|cinema|motion|higgs|reel|short|v[íi]deo|movimento/.test(t)) {
     return {
-      text: "A warm 3000K monitor light bar + under-desk cable tray transforms any workspace in 15 minutes! Check my curated Minimalist Desk Picks on Amazon.",
-      cta: 'Shop Desk Picks →',
-      url: 'https://www.amazon.com/s?k=minimalist+creator+desk+setup+gadgets&tag=miaaivirtual-20',
+      text: pt
+        ? "Para movimento de câmara cinematográfico a partir de uma imagem, o **Higgsfield AI** é brutal para Shorts, Reels e visualizers!"
+        : "For smooth cinematic camera motion from a single still frame, **Higgsfield AI** is magic for Shorts, Reels & visualizers!",
+      ctas: [{ label: '🎬 Explore Higgsfield AI →', url: 'https://higgsfield.ai?fpr=pedro-9f5ec1' }],
     };
   }
-  if (/travel|flight|pack|adapter|privacy|security/.test(t)) {
+  if (/desk|light|office|setup|lamp|monitor|secret[áa]ria|luz|escrit[óo]rio|candeeiro/.test(t)) {
     return {
-      text: "Never travel without a compact 65W universal GaN adapter, a slim power bank, and an RFID wallet. I grouped all my favorites right here!",
-      cta: 'Shop Travel Tech →',
-      url: 'https://www.amazon.com/s?k=smart+travel+tech+organizer+gadgets&tag=miaaivirtual-20',
+      text: pt
+        ? "Uma barra de luz quente 3000K no monitor + organizador de cabos debaixo da secretária transforma logo o espaço! Vê o meu guia + escolhas Amazon:"
+        : "A warm 3000K monitor light bar + under-desk cable tray transforms any workspace in 15 minutes! Check my guide and Amazon picks:",
+      ctas: [
+        { label: '🖥️ Shop Desk Picks →', url: 'https://www.amazon.com/s?k=minimalist+creator+desk+setup+gadgets&tag=miaaivirtual-20' },
+        { label: '📘 Desk Setup Guide', url: 'guides/minimalist-desk-setup.html' },
+      ],
     };
   }
-  if (/music|song|spotify|black water|lumi|artist/.test(t)) {
+  if (/travel|flight|pack|adapter|privacy|security|viagem|mala|privacidade/.test(t)) {
     return {
-      text: "Love music & stories? Stream **The Men Of Black Water** on Spotify for dark Outlaw Country, or check **Lumi** and **L81 Studio Lab** on YouTube!",
-      cta: 'Listen on Spotify →',
-      url: 'https://open.spotify.com/artist/6Fj7FgMA9iIGenOKMStvSg',
+      text: pt
+        ? "Para viajar sem stress: 1 adaptador universal GaN 65W + power bank fina + carteira RFID. Tenho a checklist completa aqui!"
+        : "Never travel without a compact 65W universal GaN adapter, a slim power bank, and an RFID wallet. Here's my full kit:",
+      ctas: [
+        { label: '✈️ Shop Travel Tech →', url: 'https://www.amazon.com/s?k=smart+travel+tech+organizer+gadgets&tag=miaaivirtual-20' },
+        { label: '📘 Travel Checklist', url: 'guides/smart-travel-tech.html' },
+      ],
+    };
+  }
+  if (/music|song|spotify|black water|lumi|artist|m[úu]sica|cantor|hist[óo]ria/.test(t)) {
+    return {
+      text: pt
+        ? "Ouve **The Men Of Black Water** no Spotify (Outlaw Country), ou descobre a **Lumi** e todos os artistas do **L81 Studio Lab** no YouTube!"
+        : "Stream **The Men Of Black Water** on Spotify for dark Outlaw Country, or check **Lumi** and all **L81 Studio Lab** artists on YouTube!",
+      ctas: [
+        { label: '🔥 TMOBW on Spotify →', url: 'https://open.spotify.com/artist/6Fj7FgMA9iIGenOKMStvSg' },
+        { label: '✨ Lumi Stories →', url: 'https://www.youtube.com/@LumiColorCrew' },
+      ],
+    };
+  }
+  if (/live|stream|twitch|youtube|hor[áa]rio|quando/.test(t)) {
+    return {
+      text: pt
+        ? "Estou em **Live no YouTube** às **21:45 WET**! Subscreve o canal e ativa o sino para não perderes."
+        : "Catch my **YouTube Live sessions at 21:45 WET**! Subscribe and hit the bell so you never miss one.",
+      ctas: [{ label: '▶ Mia on YouTube →', url: 'https://www.youtube.com/@MiaAiVirtual' }],
+    };
+  }
+  if (/best|top|ai|tool|free|start|beginner|recommend|melhor|ferramenta|gr[áa]tis|come[çc]ar|tutorial/.test(t)) {
+    return {
+      text: pt
+        ? "Os meus **3 favoritos de IA** para começar hoje:\n• Vozes realistas → **ElevenLabs** (grátis para testar)\n• Imagens/vídeo sem GPU → **ComfyUI Cloud**\n• Movimento cinematográfico → **Higgsfield AI**"
+        : "My **Top 3 AI tools** to start with today:\n• Realistic voices → **ElevenLabs** (free tier)\n• Pro images/video (no GPU) → **ComfyUI Cloud**\n• Cinema motion → **Higgsfield AI**",
+      ctas: [
+        { label: '🎙️ ElevenLabs →', url: 'https://try.elevenlabs.io/u1p0xesps2eb' },
+        { label: '🧩 ComfyUI Cloud →', url: 'https://www.comfy.org?via=mia-ai' },
+        { label: '🎬 Higgsfield →', url: 'https://higgsfield.ai?fpr=pedro-9f5ec1' },
+      ],
     };
   }
   return {
-    text: "Hey! I'm Mia ✨ Try the **AI Stack Finder** above to get a custom 3-step blueprint, or ask me about **AI voices, ComfyUI, desk setups, travel gear, or music**!",
-    cta: 'Explore Guides ↓',
-    url: '#tutorials',
+    text: pt
+      ? "Boa pergunta! Experimenta perguntar-me sobre **melhor ferramenta de IA**, **vozes**, **ComfyUI**, **secretária**, **viagens**, **música** ou **Live** — ou usa o AI Stack Finder acima!"
+      : "Great question! Ask me about **best AI tools**, **AI voices**, **ComfyUI**, **desk setups**, **travel gear**, **music**, or **Live schedule** — or try the AI Stack Finder above!",
+    ctas: [{ label: '⚡ Try Stack Finder', url: '#finder' }],
   };
 }
 
@@ -281,14 +332,17 @@ function handleAsk(q) {
   if (!q.trim()) return;
   addMsg(q.replace(/</g, '&lt;'), 'user');
   const r = miaReply(q);
-  const ext = r.url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer sponsored"' : '';
+  const btns = (r.ctas || []).map((c) => {
+    const ext = c.url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer sponsored"' : '';
+    return `<a class="chat-cta" href="${c.url}" ${ext}>${c.label}</a>`;
+  }).join(' ');
   setTimeout(() => {
     addMsg(
-      r.text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>') +
-      `<br><a class="chat-cta" href="${r.url}" ${ext}>${r.cta}</a>`,
+      r.text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>') +
+      (btns ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">${btns}</div>` : ''),
       'mia'
     );
-  }, 260);
+  }, 240);
 }
 
 if (orb && drawer) {
