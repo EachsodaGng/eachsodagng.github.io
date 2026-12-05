@@ -1,0 +1,59 @@
+{
+  "atualizado": "2026-12-05 23:03",
+  "dispatches": [
+    {
+      "badge": "AI History",
+      "data": "2026-12-05",
+      "titulo": "A neural network machine was built back in 1951.",
+      "resumo": "Marvin Minsky and Dean Edmonds built SNARC, a machine that simulated a network of 40 artificial neurons. It was made of vacuum tubes and wires.",
+      "fb_copy": "Did you know…? A neural network machine was built back in 1951.\n\nMarvin Minsky and Dean Edmonds built SNARC, a machine that simulated a network of 40 artificial neurons.\nIt was made of vacuum tubes and wires.\nWhat would you have built with that?\n\n#AI #AIHistory #DidYouKnow #MiaAI\n\nSource: Stochastic neural analog reinforcement calculator (SNARC): https://en.wikipedia.org/wiki/Stochastic_neural_analog_reinforcement_ca",
+      "link": "https://www.youtube.com/@MiaAiVirtual",
+      "link_label": "Watch Vlog →"
+    },
+    {
+      "badge": "AI Guide",
+      "data": "2026-12-04",
+      "titulo": "The 2026 AI Creator Stack: 3 Tools That Actually Save Hours",
+      "resumo": "Every week a hundred new AI tools launch, and most of them are pure noise. Here are the 3 tools that actually earn their spot in a real creator workflow:",
+      "fb_copy": "The 2026 AI Creator Stack — 3 Tools That Actually Save Hours (Swipe all 4 slides →)\n\nEvery week a hundred new AI tools launch, and most of them are pure noise.\nHere are the 3 tools that actually earn their spot in a real creator workflow:\n1️⃣ Claude — Best for deep thinking, clean scripts, and structured code.\n2️⃣ Suno & ElevenLabs — Studio-grade music & voiceovers in minutes.\n3️⃣ Google Flow (Veo) — Cinema-grade B-r",
+      "link": "https://www.youtube.com/@MiaAiVirtual",
+      "link_label": "Watch Vlog →"
+    },
+    {
+      "badge": "AI Dispatch",
+      "data": "2026-12-04",
+      "titulo": "Personal AI Devices Are Moving From Screens Onto Your Desk",
+      "resumo": "Over the past few months, hardware makers and AI labs have been racing to build dedicated ambient AI companions — small voice-and-vision devices designed to sit beside your monitor, summarize meetings, track tasks, and a",
+      "fb_copy": "Personal AI is stepping out of your browser tab and onto your physical desk.\n\nOver the past few months, hardware makers and AI labs have been racing to build dedicated ambient AI companions — small voice-and-vision devices designed to sit beside your monitor, summarize meetings, track tasks, and answer questions without you opening a single app.\n\nHere is the honest, no-hype breakdown:\n• What actually works today: fas",
+      "link": "https://www.youtube.com/@MiaAiVirtual",
+      "link_label": "Watch Vlog →"
+    },
+    {
+      "badge": "AI Dispatch",
+      "data": "2026-12-04",
+      "titulo": "AI Tool Tip: ElevenLabs",
+      "resumo": "ElevenLabs is a text-to-speech platform that turns written text into speech using expressive, human-like AI voices. You can turn a written script into spoken audio and control the voice's emotion, delivery and style.",
+      "fb_copy": "AI Tool Tip: ElevenLabs\n\nElevenLabs is a text-to-speech platform that turns written text into speech using expressive, human-like AI voices.\nYou can turn a written script into spoken audio and control the voice's emotion, delivery and style.\nIt helps creators, developers and content producers make audio for audiobooks, gaming, podcasts, video voiceovers and conversational agents.\n\n👉 Try ElevenLabs: https://try.eleven",
+      "link": "guides/local-ai-video-masterclass.html",
+      "link_label": "Watch Vlog →"
+    },
+    {
+      "badge": "AI Guide",
+      "data": "2026-12-04",
+      "titulo": "AI Tool Tip: Suno",
+      "resumo": "Suno is a music company creating a platform designed to make music creation more accessible and participatory. With Suno, people can turn their songs into video clips, lyric videos or complete visual worlds ready to shar",
+      "fb_copy": "AI Tool Tip: Suno\n\nSuno is a music company creating a platform designed to make music creation more accessible and participatory.\nWith Suno, people can turn their songs into video clips, lyric videos or complete visual worlds ready to share.\nIt helps everyone from beginners to experienced musicians explore their creativity and express themselves through music.\n\nSource: Suno (official page): https://suno.com/about\n\n🤖 ",
+      "link": "guides/local-ai-video-masterclass.html",
+      "link_label": "Watch Vlog →"
+    },
+    {
+      "badge": "AI Dispatch",
+      "data": "2026-12-03",
+      "titulo": "Ollama",
+      "resumo": "Ollama is a tool that allows users to run models locally or use cloud models via an API key. People can use it to build applications or connect it to desktop apps and coding agents.",
+      "fb_copy": "Ollama\n\nOllama is a tool that allows users to run models locally or use cloud models via an API key.\nPeople can use it to build applications or connect it to desktop apps and coding agents.\nIt helps developers and users by providing a way to run models on macOS, Windows, and Linux.\n\nSource: Ollama (official page): https://docs.ollama.com/quickstart\n\n🤖 AI TOOL TIP · AI-generated post: the image and the text summary we",
+      "link": "https://www.youtube.com/@MiaAiVirtual",
+      "link_label": "Watch Vlog →"
+    }
+  ]
+}
