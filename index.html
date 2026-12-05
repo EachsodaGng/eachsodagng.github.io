@@ -3,277 +3,370 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mia · AI Toolkit &amp; Curated Picks</title>
-  <meta name="description" content="Mia's favorite AI creator tools, desk tech essentials, smart travel gear, and cozy setup picks." />
-  <meta property="og:title" content="Mia · AI Toolkit &amp; Curated Picks" />
-  <meta property="og:description" content="Handpicked AI tools (ElevenLabs, ComfyUI, Higgsfield) and smart everyday tech picks." />
+  <title>Mia's Corner · AI Toolkit, Tutorials &amp; Curated Tech</title>
+  <meta name="description" content="Welcome to Mia's Corner — interactive AI Stack Finder, step-by-step creator tutorials (ElevenLabs, ComfyUI, Higgsfield), minimalist desk setups, smart travel gear &amp; music worlds." />
+  <meta property="og:title" content="Mia's Corner · AI Toolkit, Tutorials &amp; Curated Tech" />
+  <meta property="og:description" content="Build your creator stack in 1 click, read step-by-step AI guides, and explore Mia's favorite everyday tech." />
+  <meta property="og:image" content="https://nicklage.github.io/mia-ai-toolkit/assets/mia-hero.jpg" />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #070b14;
-      --bg2: #0f172a;
-      --card: rgba(18, 26, 46, 0.78);
-      --card-hover: rgba(28, 40, 72, 0.92);
-      --border: rgba(148, 163, 184, 0.18);
-      --border-glow: rgba(56, 189, 248, 0.45);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --cyan: #38bdf8;
-      --violet: #a855f7;
-      --pink: #ec4899;
-      --amber: #f59e0b;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(900px 500px at 15% -10%, rgba(168, 85, 247, 0.22), transparent 60%),
-        radial-gradient(700px 450px at 90% 10%, rgba(56, 189, 248, 0.20), transparent 60%),
-        linear-gradient(180deg, var(--bg) 0%, #0b1020 100%);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      padding: 36px 16px 56px;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap { width: 100%; max-width: 540px; }
-    header { text-align: center; margin-bottom: 28px; }
-    .avatar {
-      width: 84px; height: 84px; margin: 0 auto 14px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--cyan), var(--violet), var(--pink));
-      padding: 3px; box-shadow: 0 0 36px rgba(56, 189, 248, 0.28);
-    }
-    .avatar-inner {
-      width: 100%; height: 100%; border-radius: 50%; background: #0b1224;
-      display: grid; place-items: center;
-      font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700;
-      letter-spacing: -0.02em; color: #fff;
-    }
-    h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 26px; font-weight: 700; letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-    .subtitle { color: var(--muted); font-size: 14px; line-height: 1.5; max-width: 420px; margin: 0 auto; }
-    .section-title {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--cyan); margin: 26px 0 12px 4px;
-      display: flex; align-items: center; gap: 8px;
-    }
-    .section-title.amber { color: var(--amber); }
-    .section-title.violet { color: #c084fc; }
-    .stack { display: flex; flex-direction: column; gap: 11px; }
-    .card {
-      display: flex; align-items: center; gap: 14px;
-      padding: 15px 16px; border-radius: 16px;
-      background: var(--card); border: 1px solid var(--border);
-      text-decoration: none; color: var(--text);
-      backdrop-filter: blur(12px);
-      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
-    }
-    .card:hover {
-      transform: translateY(-2px);
-      background: var(--card-hover);
-      border-color: var(--border-glow);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-    }
-    .card.featured {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(168, 85, 247, 0.14));
-      border-color: rgba(56, 189, 248, 0.36);
-    }
-    .icon {
-      width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px;
-      display: grid; place-items: center; font-size: 20px;
-      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .meta { flex: 1; min-width: 0; }
-    .title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .card-title { font-weight: 600; font-size: 15px; color: #fff; }
-    .badge {
-      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
-      padding: 2px 7px; border-radius: 999px;
-      background: rgba(56, 189, 248, 0.18); color: #7dd3fc;
-    }
-    .badge.hot { background: rgba(236, 72, 153, 0.2); color: #f9a8d4; }
-    .card-desc { font-size: 12.5px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
-    .arrow { color: var(--muted); font-size: 18px; flex-shrink: 0; transition: transform 0.16s ease; }
-    .card:hover .arrow { transform: translateX(3px); color: #fff; }
-    footer {
-      margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--border);
-      text-align: center; font-size: 11.5px; color: var(--muted); line-height: 1.6;
-    }
-    footer p + p { margin-top: 6px; }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <div class="avatar"><div class="avatar-inner">M</div></div>
-      <h1>Mia's AI Toolkit</h1>
-      <p class="subtitle">Handpicked AI creator tools, desk tech essentials, smart travel gear &amp; curated favorites — all in one place.</p>
-    </header>
+  <div class="aurora"></div>
+  <canvas id="neural-bg"></canvas>
 
-    <div class="section-title">⚡ Top AI Creator Tools</div>
-    <section class="stack">
-      <a class="card featured" href="https://try.elevenlabs.io/u1p0xesps2eb" target="_blank" rel="noopener noreferrer sponsored">
-        <div class="icon">🎙️</div>
-        <div class="meta">
-          <div class="title-row"><span class="card-title">ElevenLabs</span><span class="badge hot">Most Popular</span></div>
-          <div class="card-desc">Studio-grade AI voices, narration &amp; realistic sound effects in seconds.</div>
-        </div>
-        <span class="arrow">→</span>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <img src="assets/mia-avatar.jpg" alt="Mia" />
+        <span>Mia's Corner</span>
       </a>
+      <nav class="nav-links">
+        <a href="#finder">AI Stack Finder</a>
+        <a href="#tools">AI Toolkit</a>
+        <a href="#tutorials">Tutorials</a>
+        <a href="#gear">Gear Picks</a>
+        <a href="#music">Music &amp; Worlds</a>
+      </nav>
+      <a class="live-pill" href="https://www.youtube.com/@MiaAiVirtual" target="_blank" rel="noopener noreferrer">
+        <span class="live-dot"></span>
+        <span>Live · 21:45 WET</span>
+      </a>
+    </div>
+  </header>
 
-      <a class="card featured" href="https://www.comfy.org?via=mia-ai" target="_blank" rel="noopener noreferrer sponsored">
-        <div class="icon">🧩</div>
-        <div class="meta">
-          <div class="title-row"><span class="card-title">ComfyUI Cloud</span><span class="badge">#Comfyui</span></div>
-          <div class="card-desc">Run pro node-based AI image &amp; video workflows in the cloud — no GPU needed.</div>
+  <main class="container">
+    <!-- EDITORIAL SPLIT HERO -->
+    <section class="hero">
+      <div>
+        <div class="eyebrow">✨ Welcome to Mia's Corner</div>
+        <h1>Smart <span class="grad-text">AI Tools</span>, Step-by-Step Guides &amp; Everyday Tech</h1>
+        <p class="hero-desc">
+          Hey, I'm Mia! This is my digital studio — where I share the exact AI workflows, minimalist desk setups, smart travel gear, and practical tutorials I actually love. No fluff, just clear steps you can try today.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#finder">⚡ Build My AI Stack</a>
+          <a class="btn-ghost" href="#tutorials">📘 Explore Tutorials</a>
         </div>
-        <span class="arrow">→</span>
-      </a>
+        <div class="socials" aria-label="Mia Social Links">
+          <a class="social-pill" href="https://www.youtube.com/@MiaAiVirtual" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
+          <a class="social-pill" href="https://www.tiktok.com/@mia.ai.virtual" target="_blank" rel="noopener noreferrer">♪ TikTok</a>
+          <a class="social-pill" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">f Facebook</a>
+          <a class="social-pill" href="https://pt.pinterest.com/miaaivirtual/" target="_blank" rel="noopener noreferrer">📌 Pinterest</a>
+        </div>
+      </div>
 
-      <a class="card featured" href="https://higgsfield.ai?fpr=pedro-9f5ec1" target="_blank" rel="noopener noreferrer sponsored">
-        <div class="icon">🎬</div>
-        <div class="meta">
-          <div class="title-row"><span class="card-title">Higgsfield AI</span><span class="badge">Video Studio</span></div>
-          <div class="card-desc">Cinematic AI camera motion and next-gen visual storytelling.</div>
+      <div class="hero-visual">
+        <div class="hero-visual-inner">
+          <img src="assets/mia-hero.jpg" alt="Mia in her creative tech studio" />
+          <div class="hero-caption">
+            <div>
+              <strong>Mia · Tech, AI &amp; Creator Hub</strong>
+              <span>New tutorials, daily tips &amp; live sessions</span>
+            </div>
+            <span class="pill hot">2026 Edition</span>
+          </div>
         </div>
-        <span class="arrow">→</span>
-      </a>
+      </div>
     </section>
 
-    <div class="section-title violet">🛒 Curated Everyday Tech &amp; Lifestyle Picks</div>
-    <section class="stack">
-      <a class="card" href="https://www.amazon.com/s?k=minimalist+creator+desk+setup+gadgets&amp;tag=miaaivirtual-20" target="_blank" rel="noopener noreferrer sponsored">
-        <div class="icon">🖥️</div>
-        <div class="meta">
-          <div class="card-title">Minimalist Desk &amp; Creator Setup</div>
-          <div class="card-desc">Clean desk organizers, stands, hubs &amp; smart workspace upgrades.</div>
+    <!-- INTERACTIVE AI STACK FINDER -->
+    <section id="finder">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">⚡ Interactive Recommender</div>
+          <h2>Mia's AI Stack Finder</h2>
         </div>
-        <span class="arrow">→</span>
-      </a>
+        <p class="sec-sub">Pick what you want to create or upgrade right now — get an instant 3-step blueprint and the exact tool to start.</p>
+      </div>
 
-      <a class="card" href="https://www.amazon.com/s?k=cozy+led+desk+lamp+ambient+lighting&amp;tag=miaaivirtual-20" target="_blank" rel="noopener noreferrer sponsored">
-        <div class="icon">💡</div>
-        <div class="meta">
-          <div class="card-title">Cozy Ambient &amp; Home Office Lighting</div>
-          <div class="card-desc">Warm desk lamps, monitor light bars &amp; aesthetic room glow.</div>
+      <div class="finder-box">
+        <div style="font-size:14px;font-weight:600;color:#e2e8f0;">What do you want to build or upgrade today?</div>
+        <div class="chip-row" role="tablist">
+          <button class="goal-chip active" data-goal="voice">🎙️ Realistic AI Voices</button>
+          <button class="goal-chip" data-goal="comfy">🧩 AI Images/Video (No GPU)</button>
+          <button class="goal-chip" data-goal="video">🎬 Cinematic AI Motion</button>
+          <button class="goal-chip" data-goal="desk">🖥️ Minimalist Desk Setup</button>
+          <button class="goal-chip" data-goal="travel">✈️ Smart Travel Kit</button>
+          <button class="goal-chip" data-goal="privacy">🔒 Privacy &amp; Deep Focus</button>
         </div>
-        <span class="arrow">→</span>
-      </a>
-
-      <a class="card" href="https://www.amazon.com/s?k=smart+travel+tech+organizer+gadgets&amp;tag=miaaivirtual-20" target="_blank" rel="noopener noreferrer sponsored">
-        <div class="icon">✈️</div>
-        <div class="meta">
-          <div class="card-title">Smart Travel Tech &amp; Everyday Carry</div>
-          <div class="card-desc">Universal adapters, compact power banks &amp; cable organizers.</div>
-        </div>
-        <span class="arrow">→</span>
-      </a>
-
-      <a class="card" href="https://www.amazon.com/s?k=webcam+cover+rfid+wallet+privacy+screen&amp;tag=miaaivirtual-20" target="_blank" rel="noopener noreferrer sponsored">
-        <div class="icon">🔒</div>
-        <div class="meta">
-          <div class="card-title">Digital Privacy &amp; Security Essentials</div>
-          <div class="card-desc">Privacy screen filters, webcam covers, RFID wallets &amp; security keys.</div>
-        </div>
-        <span class="arrow">→</span>
-      </a>
-
-      <a class="card" href="https://www.amazon.com/s?k=artificial+intelligence+book+for+beginners&amp;tag=miaaivirtual-20" target="_blank" rel="noopener noreferrer sponsored">
-        <div class="icon">📚</div>
-        <div class="meta">
-          <div class="card-title">Best Books on AI &amp; Future Tech</div>
-          <div class="card-desc">Accessible reads to understand AI, creativity &amp; modern technology.</div>
-        </div>
-        <span class="arrow">→</span>
-      </a>
+        <div id="finder-result" class="finder-result"></div>
+      </div>
     </section>
 
-    <div class="section-title amber">🎸 Our Music &amp; Worlds</div>
-    <section class="stack">
-      <a class="card" href="https://open.spotify.com/artist/6Fj7FgMA9iIGenOKMStvSg" target="_blank" rel="noopener noreferrer">
-        <div class="icon">🔥</div>
-        <div class="meta">
-          <div class="card-title">The Men Of Black Water — Spotify</div>
-          <div class="card-desc">Outlaw Country &amp; Dark Americana for late-night drives.</div>
+    <!-- TOP AI CREATOR TOOLS -->
+    <section id="tools">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">🚀 Handpicked AI Software</div>
+          <h2>Top AI Creator Tools</h2>
         </div>
-        <span class="arrow">→</span>
-      </a>
+        <p class="sec-sub">The core creative platforms powering modern voices, workflows, and cinematic visuals.</p>
+      </div>
 
-      <a class="card" href="https://www.youtube.com/@L81PLOT" target="_blank" rel="noopener noreferrer">
-        <div class="icon">💃</div>
-        <div class="meta">
-          <div class="card-title">L81 PLOT — YouTube</div>
-          <div class="card-desc">Latin Urban, Reggaeton &amp; Flamenco guitar energy.</div>
-        </div>
-        <span class="arrow">→</span>
-      </a>
+      <div class="grid-3">
+        <a class="card" href="https://try.elevenlabs.io/u1p0xesps2eb" target="_blank" rel="noopener noreferrer sponsored">
+          <div class="card-top">
+            <div class="icon-box">🎙️</div>
+            <span class="pill hot">Most Popular</span>
+          </div>
+          <h3>ElevenLabs</h3>
+          <p>Studio-grade realistic AI voices, voice cloning, dubbing &amp; custom sound effects in seconds.</p>
+          <div class="card-foot"><span>Try ElevenLabs</span><span>→</span></div>
+        </a>
 
-      <a class="card" href="https://www.youtube.com/@L81AILAB" target="_blank" rel="noopener noreferrer">
-        <div class="icon">⚔️</div>
-        <div class="meta">
-          <div class="card-title">ATLANTIC XXI — YouTube</div>
-          <div class="card-desc">Epic Viking anthems &amp; dark Nordic cinematic worlds.</div>
-        </div>
-        <span class="arrow">→</span>
-      </a>
+        <a class="card" href="https://www.comfy.org?via=mia-ai" target="_blank" rel="noopener noreferrer sponsored">
+          <div class="card-top">
+            <div class="icon-box">🧩</div>
+            <span class="pill">#Comfyui</span>
+          </div>
+          <h3>ComfyUI Cloud</h3>
+          <p>Run pro node-based Flux &amp; video AI workflows right in your browser — zero GPU hardware required.</p>
+          <div class="card-foot"><span>Launch ComfyUI Cloud</span><span>→</span></div>
+        </a>
 
-      <a class="card" href="https://www.youtube.com/@H81ECHO" target="_blank" rel="noopener noreferrer">
-        <div class="icon">🎧</div>
-        <div class="meta">
-          <div class="card-title">H81 ECHO — YouTube</div>
-          <div class="card-desc">Afro House &amp; Melodic House grooves.</div>
-        </div>
-        <span class="arrow">→</span>
-      </a>
+        <a class="card" href="https://higgsfield.ai?fpr=pedro-9f5ec1" target="_blank" rel="noopener noreferrer sponsored">
+          <div class="card-top">
+            <div class="icon-box">🎬</div>
+            <span class="pill amber">Video Studio</span>
+          </div>
+          <h3>Higgsfield AI</h3>
+          <p>Turn still frames into smooth, cinema-grade camera motion and next-gen visual storytelling.</p>
+          <div class="card-foot"><span>Explore Higgsfield</span><span>→</span></div>
+        </a>
+      </div>
+    </section>
 
-      <a class="card" href="https://www.youtube.com/@P.MarOfficial" target="_blank" rel="noopener noreferrer">
-        <div class="icon">🌙</div>
-        <div class="meta">
-          <div class="card-title">P MAR — YouTube</div>
-          <div class="card-desc">Modern sensual Bachata &amp; romantic rhythms.</div>
+    <!-- STEP-BY-STEP INTERACTIVE TUTORIALS -->
+    <section id="tutorials">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker pink">📘 Practical Guides</div>
+          <h2>Step-by-Step Tutorials</h2>
         </div>
-        <span class="arrow">→</span>
-      </a>
+        <p class="sec-sub">Clear, beginner-friendly walkthroughs with copyable prompts and checklists you can follow in minutes.</p>
+      </div>
 
-      <a class="card" href="https://www.youtube.com/@ViraRuaOfficial" target="_blank" rel="noopener noreferrer">
-        <div class="icon">🎸</div>
-        <div class="meta">
-          <div class="card-title">VIRA RUA — YouTube</div>
-          <div class="card-desc">Portuguese Indie Pop with soul.</div>
-        </div>
-        <span class="arrow">→</span>
-      </a>
+      <div class="grid-2">
+        <a class="card guide-card" href="guides/elevenlabs-voice-guide.html">
+          <img class="guide-thumb" src="assets/guide-voice.jpg" alt="AI Voice Tutorial" />
+          <div class="guide-body">
+            <div class="meta-badges">
+              <span class="mini-badge green">5 min read</span>
+              <span class="mini-badge">Audio &amp; Voice</span>
+            </div>
+            <h3>How to Create Studio-Grade AI Voices &amp; Narration in 5 Minutes</h3>
+            <p>My exact Stability, Similarity &amp; pacing recipe in ElevenLabs so your YouTube, Reels, and stories sound genuinely human.</p>
+            <div class="card-foot"><span>Read Full Guide</span><span>→</span></div>
+          </div>
+        </a>
 
-      <a class="card" href="https://www.youtube.com/@LumiColorCrew" target="_blank" rel="noopener noreferrer">
-        <div class="icon">✨</div>
-        <div class="meta">
-          <div class="card-title">Lumi — Animated Stories &amp; Bedtime Tales</div>
-          <div class="card-desc">Heartwarming 3D animated stories &amp; soothing bedtime adventures.</div>
-        </div>
-        <span class="arrow">→</span>
-      </a>
+        <a class="card guide-card" href="guides/comfyui-cloud-guide.html">
+          <img class="guide-thumb" src="assets/guide-workflow.jpg" alt="ComfyUI Cloud Tutorial" />
+          <div class="guide-body">
+            <div class="meta-badges">
+              <span class="mini-badge green">6 min read</span>
+              <span class="mini-badge">#Comfyui</span>
+            </div>
+            <h3>How to Run Pro ComfyUI Workflows Without Buying a GPU</h3>
+            <p>Skip the $1,500 graphics card — here's how to set up consistent character &amp; editorial pipelines in the cloud.</p>
+            <div class="card-foot"><span>Read Full Guide</span><span>→</span></div>
+          </div>
+        </a>
 
-      <a class="card" href="https://www.youtube.com/@L81STUDIOLAB" target="_blank" rel="noopener noreferrer">
-        <div class="icon">🎼</div>
-        <div class="meta">
-          <div class="card-title">L81 STUDIO LAB — All Artists Hub</div>
-          <div class="card-desc">Explore the full roster (including Nexus Ambientum &amp; VXID LAB).</div>
+        <a class="card guide-card" href="guides/minimalist-desk-setup.html">
+          <img class="guide-thumb" src="assets/guide-desk.jpg" alt="Minimalist Desk Setup Guide" />
+          <div class="guide-body">
+            <div class="meta-badges">
+              <span class="mini-badge green">4 min read</span>
+              <span class="mini-badge">Workspace</span>
+            </div>
+            <h3>7 Minimalist Desk Setup Upgrades Under $40 That Save Your Eyes</h3>
+            <p>Warm lighting, clean cable routing, and distraction-free focus tools that turn any corner into a creative studio.</p>
+            <div class="card-foot"><span>Read Full Guide</span><span>→</span></div>
+          </div>
+        </a>
+
+        <a class="card guide-card" href="guides/smart-travel-tech.html">
+          <img class="guide-thumb" src="assets/mia-hero.jpg" alt="Smart Travel Tech Guide" />
+          <div class="guide-body">
+            <div class="meta-badges">
+              <span class="mini-badge green">4 min read</span>
+              <span class="mini-badge">Smart Travel</span>
+            </div>
+            <h3>The Ultimate Carry-On Tech &amp; Digital Privacy Packing Checklist</h3>
+            <p>One universal charger, slim power, zero tangled cables, and simple privacy essentials for flights and remote work.</p>
+            <div class="card-foot"><span>Read Full Guide</span><span>→</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- CURATED AMAZON GEAR PICKS -->
+    <section id="gear">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker violet">🛒 Curated Everyday Tech</div>
+          <h2>Desk, Travel &amp; Smart Home Picks</h2>
         </div>
-        <span class="arrow">→</span>
-      </a>
+        <p class="sec-sub">Clean, practical gear categories handpicked for creators, travelers, and cozy home offices.</p>
+      </div>
+
+      <div class="grid-3">
+        <a class="card" href="https://www.amazon.com/s?k=minimalist+creator+desk+setup+gadgets&amp;tag=miaaivirtual-20" target="_blank" rel="noopener noreferrer sponsored">
+          <div class="icon-box">🖥️</div>
+          <h3>Minimalist Desk Setup</h3>
+          <p>Clean organizers, monitor light bars, USB-C docks &amp; aluminum stands.</p>
+          <div class="card-foot"><span>Browse on Amazon</span><span>→</span></div>
+        </a>
+
+        <a class="card" href="https://www.amazon.com/s?k=cozy+led+desk+lamp+ambient+lighting&amp;tag=miaaivirtual-20" target="_blank" rel="noopener noreferrer sponsored">
+          <div class="icon-box">💡</div>
+          <h3>Cozy Ambient Lighting</h3>
+          <p>Warm 3000K lamps, LED bias strips &amp; aesthetic studio glow.</p>
+          <div class="card-foot"><span>Browse on Amazon</span><span>→</span></div>
+        </a>
+
+        <a class="card" href="https://www.amazon.com/s?k=smart+travel+tech+organizer+gadgets&amp;tag=miaaivirtual-20" target="_blank" rel="noopener noreferrer sponsored">
+          <div class="icon-box">✈️</div>
+          <h3>Smart Travel Tech</h3>
+          <p>Universal GaN adapters, slim MagSafe power banks &amp; tech pouches.</p>
+          <div class="card-foot"><span>Browse on Amazon</span><span>→</span></div>
+        </a>
+
+        <a class="card" href="https://www.amazon.com/s?k=webcam+cover+rfid+wallet+privacy+screen&amp;tag=miaaivirtual-20" target="_blank" rel="noopener noreferrer sponsored">
+          <div class="icon-box">🔒</div>
+          <h3>Privacy &amp; Security</h3>
+          <p>Privacy screen protectors, webcam slides, RFID wallets &amp; FIDO2 keys.</p>
+          <div class="card-foot"><span>Browse on Amazon</span><span>→</span></div>
+        </a>
+
+        <a class="card" href="https://www.amazon.com/s?k=pomodoro+timer+desk+productivity+gadgets&amp;tag=miaaivirtual-20" target="_blank" rel="noopener noreferrer sponsored">
+          <div class="icon-box">⏱️</div>
+          <h3>Focus &amp; Productivity</h3>
+          <p>Visual Pomodoro desk timers, phone lock boxes &amp; study tools.</p>
+          <div class="card-foot"><span>Browse on Amazon</span><span>→</span></div>
+        </a>
+
+        <a class="card" href="https://www.amazon.com/s?k=smart+home+cozy+led+gadgets+finds&amp;tag=miaaivirtual-20" target="_blank" rel="noopener noreferrer sponsored">
+          <div class="icon-box">🏠</div>
+          <h3>Smart Home Finds</h3>
+          <p>Clever everyday lighting, wireless stations &amp; cozy room upgrades.</p>
+          <div class="card-foot"><span>Browse on Amazon</span><span>→</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- MUSIC & CREATIVE WORLDS -->
+    <section id="music">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker amber">🎸 L81 Studio Lab</div>
+          <h2>Our Music &amp; Creative Worlds</h2>
+        </div>
+        <p class="sec-sub">From late-night Outlaw Country and Viking epics to Afro House, Latin Urban &amp; Lumi bedtime stories.</p>
+      </div>
+
+      <div class="grid-3">
+        <a class="card" href="https://open.spotify.com/artist/6Fj7FgMA9iIGenOKMStvSg" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><div class="icon-box">🔥</div><span class="pill amber">Spotify</span></div>
+          <h3>The Men Of Black Water</h3>
+          <p>Outlaw Country &amp; Dark Americana for midnight highways.</p>
+          <div class="card-foot"><span>Listen on Spotify</span><span>→</span></div>
+        </a>
+
+        <a class="card" href="https://www.youtube.com/@L81PLOT" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><div class="icon-box">💃</div><span class="pill">YouTube</span></div>
+          <h3>L81 PLOT</h3>
+          <p>Latin Urban, Reggaeton &amp; fiery Flamenco guitar energy.</p>
+          <div class="card-foot"><span>Watch on YouTube</span><span>→</span></div>
+        </a>
+
+        <a class="card" href="https://www.youtube.com/@L81AILAB" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><div class="icon-box">⚔️</div><span class="pill">YouTube</span></div>
+          <h3>ATLANTIC XXI</h3>
+          <p>Epic Viking anthems &amp; dark Nordic cinematic worlds.</p>
+          <div class="card-foot"><span>Watch on YouTube</span><span>→</span></div>
+        </a>
+
+        <a class="card" href="https://www.youtube.com/@H81ECHO" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><div class="icon-box">🎧</div><span class="pill">YouTube</span></div>
+          <h3>H81 ECHO</h3>
+          <p>Hypnotic Afro House &amp; Melodic House grooves.</p>
+          <div class="card-foot"><span>Watch on YouTube</span><span>→</span></div>
+        </a>
+
+        <a class="card" href="https://www.youtube.com/@P.MarOfficial" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><div class="icon-box">🌙</div><span class="pill">YouTube</span></div>
+          <h3>P MAR</h3>
+          <p>Modern sensual Bachata &amp; late-night romantic rhythms.</p>
+          <div class="card-foot"><span>Watch on YouTube</span><span>→</span></div>
+        </a>
+
+        <a class="card" href="https://www.youtube.com/@ViraRuaOfficial" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><div class="icon-box">🎸</div><span class="pill">YouTube</span></div>
+          <h3>VIRA RUA</h3>
+          <p>Authentic Portuguese Indie Pop with soul.</p>
+          <div class="card-foot"><span>Watch on YouTube</span><span>→</span></div>
+        </a>
+
+        <a class="card" href="https://www.youtube.com/@LumiColorCrew" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><div class="icon-box">✨</div><span class="pill hot">Stories</span></div>
+          <h3>Lumi</h3>
+          <p>Heartwarming 3D animated stories &amp; soothing bedtime tales.</p>
+          <div class="card-foot"><span>Watch Lumi</span><span>→</span></div>
+        </a>
+
+        <a class="card" href="https://www.youtube.com/@L81STUDIOLAB" target="_blank" rel="noopener noreferrer">
+          <div class="card-top"><div class="icon-box">🎼</div><span class="pill">Label Hub</span></div>
+          <h3>L81 STUDIO LAB</h3>
+          <p>The full official artist roster including Nexus Ambientum &amp; VXID LAB.</p>
+          <div class="card-foot"><span>Explore Roster</span><span>→</span></div>
+        </a>
+      </div>
     </section>
 
     <footer>
-      <p><strong>Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Some links above (ElevenLabs, ComfyUI @comfyui #Comfyui, Higgsfield, Amazon) are affiliate links — I may earn a small commission at no extra cost to you.</p>
-      <p>© 2026 Mia · Curated Tech &amp; AI Picks</p>
+      <p><strong>Transparency &amp; Affiliate Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Some links on Mia's Corner (including ElevenLabs, ComfyUI @comfyui #Comfyui, Higgsfield AI, and Amazon) are affiliate links — I may earn a small commission at no extra cost to you.</p>
+      <p style="margin-top:6px;">© 2026 Mia's Corner · Tech, AI Tutorials &amp; L81 Studio Lab</p>
     </footer>
   </main>
+
+  <!-- FLOATING ASK MIA INTERACTIVE ASSISTANT -->
+  <button id="mia-orb" class="mia-orb" aria-label="Ask Mia">
+    <img src="assets/mia-avatar.jpg" alt="Mia" />
+    <span>Ask Mia ✨</span>
+  </button>
+
+  <aside id="mia-drawer" class="mia-drawer" aria-label="Ask Mia Chat">
+    <div class="drawer-head">
+      <div class="drawer-head-left">
+        <img src="assets/mia-avatar.jpg" alt="Mia" />
+        <div>
+          <strong style="font-size:13.5px;display:block;">Mia · Quick Helper</strong>
+          <span style="font-size:11px;color:#6ee7b7;">● Instant recommendations</span>
+        </div>
+      </div>
+      <button id="drawer-close" class="drawer-close" aria-label="Close">×</button>
+    </div>
+    <div id="chat-log" class="chat-log">
+      <div class="msg mia">Hey! I'm Mia ✨ Tell me what you're working on and I'll point you straight to the best tool or guide!</div>
+    </div>
+    <div class="quick-qs">
+      <button type="button">Best AI voice tool?</button>
+      <button type="button">Run ComfyUI no GPU?</button>
+      <button type="button">Minimalist desk lighting?</button>
+      <button type="button">Travel tech kit?</button>
+    </div>
+    <form id="chat-form" class="chat-form">
+      <input id="chat-input" type="text" placeholder="Ask about AI tools, desk gear, music..." autocomplete="off" />
+      <button type="submit">Send</button>
+    </form>
+  </aside>
+
+  <script src="app.js"></script>
 </body>
 </html>
