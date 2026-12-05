@@ -15,8 +15,28 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div id="scroll-laser" class="scroll-laser"></div>
+  <div id="cursor-halo" class="cursor-halo"></div>
   <div class="aurora"></div>
   <canvas id="neural-bg"></canvas>
+
+  <!-- SCI-FI HUD TELEMETRY BAR -->
+  <div class="hud-strip">
+    <div class="hud-strip-inner">
+      <div class="hud-group">
+        <span class="hud-chip"><span class="hud-dot"></span> MIA OS // NEURAL HUB v2.6</span>
+        <span class="hud-chip" id="hud-clock">--:--:-- WET</span>
+      </div>
+      <div class="hud-group">
+        <span class="hud-chip">ENERGY MODE:</span>
+        <div class="theme-switcher" aria-label="Switch Energy Theme">
+          <button class="theme-btn t-cyan active" data-theme="cyan" title="Cyan Neural"></button>
+          <button class="theme-btn t-magenta" data-theme="magenta" title="Hyper Magenta"></button>
+          <button class="theme-btn t-gold" data-theme="gold" title="Solar Gold"></button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <header class="topbar">
     <div class="topbar-inner">
@@ -25,16 +45,19 @@
         <span>Mia's Corner</span>
       </a>
       <nav class="nav-links">
-        <a href="#finder">AI Stack Finder</a>
+        <a href="#finder">Stack Finder</a>
         <a href="#tutorials">Masterclasses</a>
         <a href="#vlog">Vlog &amp; Diary</a>
-        <a href="#gear">Gear Picks</a>
+        <a href="#gear">Gear</a>
         <a href="#music">Music</a>
       </nav>
-      <a class="live-pill" href="https://www.youtube.com/@MiaAiVirtual" target="_blank" rel="noopener noreferrer">
-        <span class="live-dot"></span>
-        <span>Live · 21:45 WET</span>
-      </a>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button id="cmd-open" class="cmd-btn" type="button">⌘K Search</button>
+        <a class="live-pill" href="https://www.youtube.com/@MiaAiVirtual" target="_blank" rel="noopener noreferrer">
+          <span class="live-dot"></span>
+          <span>Live · 21:45</span>
+        </a>
+      </div>
     </div>
   </header>
 
@@ -60,15 +83,25 @@
         </div>
       </div>
 
-      <div class="hero-visual">
-        <div class="hero-visual-inner">
-          <img src="assets/mia-hero.jpg" alt="Mia in her creative tech studio" />
-          <div class="hero-caption">
-            <div>
-              <strong>Mia · Tech, AI &amp; Creator Hub</strong>
-              <span>New tutorials, daily tips &amp; live sessions</span>
+      <div class="holo-stage">
+        <div class="hero-visual">
+          <div class="hero-visual-inner">
+            <img id="holo-img" src="assets/mia-hero.jpg" alt="Mia in her creative tech studio" />
+            <div class="holo-scan"></div>
+            <div class="holo-beam"></div>
+            <div class="float-badge fb-1">⚡ NEURAL CORE · ONLINE</div>
+            <div class="float-badge fb-2">🎙️ VOICE LAB · READY</div>
+            <div class="hero-caption">
+              <div>
+                <strong id="holo-title">Mia · Neural Studio 2026</strong>
+                <span id="holo-sub">AI Workflows, Tutorials &amp; Live Hub</span>
+              </div>
+              <div class="holo-tabs" aria-label="Switch Hologram View">
+                <button class="holo-tab active" data-idx="0" type="button">01</button>
+                <button class="holo-tab" data-idx="1" type="button">02</button>
+                <button class="holo-tab" data-idx="2" type="button">03</button>
+              </div>
             </div>
-            <span class="pill hot">2026 Edition</span>
           </div>
         </div>
       </div>
@@ -391,6 +424,14 @@
       <p style="margin-top:6px;">© 2026 Mia's Corner · Tech, AI Tutorials &amp; L81 Studio Lab</p>
     </footer>
   </main>
+
+  <!-- FUTURISTIC OS COMMAND PALETTE (CTRL+K) -->
+  <div id="cmd-backdrop" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Quick Command">
+    <div class="cmd-modal">
+      <input id="cmd-input" class="cmd-input" type="text" placeholder="Type a command, tool, or guide (e.g. Wan 2.2, ElevenLabs, Desk)..." />
+      <div id="cmd-list" class="cmd-list"></div>
+    </div>
+  </div>
 
   <!-- FLOATING ASK MIA INTERACTIVE ASSISTANT -->
   <button id="mia-orb" class="mia-orb" aria-label="Ask Mia">
