@@ -45,10 +45,10 @@
         <span>Mia's Corner</span>
       </a>
       <nav class="nav-links">
+        <a href="#directory">AI Directory</a>
         <a href="#finder">Stack Finder</a>
         <a href="#tutorials">Masterclasses</a>
-        <a href="#vlog">Vlog &amp; Diary</a>
-        <a href="#gear">Gear</a>
+        <a href="#vlog">Vlog</a>
         <a href="#music">Music</a>
       </nav>
       <div style="display:flex;align-items:center;gap:8px;">
@@ -105,6 +105,44 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- INTERACTIVE CURATED AI DIRECTORY (TAAFT+ EDITION) -->
+    <section id="directory">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">🔎 Curated AI Radar · Zero Noise</div>
+          <h2>There's a Mia Pick For That</h2>
+        </div>
+        <p class="sec-sub">Search 20+ hand-vetted AI tools &amp; local models by real task, VRAM &amp; price — and bookmark your own custom stack.</p>
+      </div>
+
+      <div class="dir-controls">
+        <div class="dir-search-row">
+          <input id="dir-search" class="dir-search" type="search" placeholder="Describe any task: e.g. clone voice, local video, no gpu, music, study focus, travel..." />
+          <button id="share-stack-btn" class="btn-ghost" type="button" style="padding:11px 16px;font-size:13px;">📋 Share My Stack</button>
+        </div>
+        <div class="dir-filter-row" aria-label="Filter by Task Category">
+          <button class="dir-pill active" data-dir-cat="all" type="button">All Tasks</button>
+          <button class="dir-pill" data-dir-cat="voice" type="button">🎙️ Voice &amp; Audio</button>
+          <button class="dir-pill" data-dir-cat="video" type="button">🎬 AI Video</button>
+          <button class="dir-pill" data-dir-cat="image" type="button">🧩 Image &amp; Workflows</button>
+          <button class="dir-pill" data-dir-cat="music" type="button">🎵 Music</button>
+          <button class="dir-pill" data-dir-cat="productivity" type="button">✍️ Productivity</button>
+          <button class="dir-pill" data-dir-cat="gear" type="button">🛒 Gear &amp; Travel</button>
+          <button class="dir-pill" data-dir-cat="saved" type="button">♥ My Saved Stack (<span id="saved-count">0</span>)</button>
+        </div>
+        <div class="dir-filter-row" aria-label="Filter by Price">
+          <button class="dir-pill active" data-dir-price="all" type="button">Any Price</button>
+          <button class="dir-pill" data-dir-price="pick" type="button">★ Mia's Picks</button>
+          <button class="dir-pill" data-dir-price="free" type="button">100% Free</button>
+          <button class="dir-pill" data-dir-price="freemium" type="button">Free Tier / Pro</button>
+          <button class="dir-pill" data-dir-price="local" type="button">Open Source · Local</button>
+          <span id="dir-count" style="margin-left:auto;font-size:12px;color:#94a3b8;align-self:center;"></span>
+        </div>
+      </div>
+
+      <div id="dir-grid" class="grid-3"></div>
     </section>
 
     <!-- INTERACTIVE AI STACK FINDER -->
@@ -499,6 +537,7 @@
   </aside>
 
   <script src="app.js"></script>
+  <script src="directory.js"></script>
   <script src="mia-brain.js"></script>
 </body>
 </html>
