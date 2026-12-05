@@ -26,10 +26,10 @@
       </a>
       <nav class="nav-links">
         <a href="#finder">AI Stack Finder</a>
-        <a href="#tools">AI Toolkit</a>
-        <a href="#tutorials">Tutorials</a>
+        <a href="#tutorials">Masterclasses</a>
+        <a href="#vlog">Vlog &amp; Diary</a>
         <a href="#gear">Gear Picks</a>
-        <a href="#music">Music &amp; Worlds</a>
+        <a href="#music">Music</a>
       </nav>
       <a class="live-pill" href="https://www.youtube.com/@MiaAiVirtual" target="_blank" rel="noopener noreferrer">
         <span class="live-dot"></span>
@@ -151,6 +151,19 @@
       </div>
 
       <div class="grid-2">
+        <a class="card guide-card" href="guides/local-ai-video-masterclass.html" style="border-color:rgba(56,189,248,0.42);">
+          <img class="guide-thumb" src="assets/guide-workflow.jpg" alt="Local AI Video Masterclass" />
+          <div class="guide-body">
+            <div class="meta-badges">
+              <span class="mini-badge green">9 min Pro Guide</span>
+              <span class="mini-badge">Wan 2.2 · LTX · ComfyUI</span>
+            </div>
+            <h3>2026 Masterclass: Local AI Video (Wan 2.2 vs LTX-Video vs Hunyuan)</h3>
+            <p>Full VRAM table (8–24 GB), exact ComfyUI GGUF node chain, SageAttention + TeaCache speedups, and Cloud GPU fallback.</p>
+            <div class="card-foot"><span>Open Pro Masterclass</span><span>→</span></div>
+          </div>
+        </a>
+
         <a class="card guide-card" href="guides/elevenlabs-voice-guide.html">
           <img class="guide-thumb" src="assets/guide-voice.jpg" alt="AI Voice Tutorial" />
           <div class="guide-body">
@@ -202,6 +215,49 @@
             <div class="card-foot"><span>Read Full Guide</span><span>→</span></div>
           </div>
         </a>
+      </div>
+    </section>
+
+    <!-- MIA'S VLOG & EDITORIAL DISPATCHES -->
+    <section id="vlog">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker pink">🎥 Behind the Studio</div>
+          <h2>Mia's Vlog &amp; Tech Dispatches</h2>
+        </div>
+        <p class="sec-sub">Short essays, AI history discoveries, and studio notes — built to inspire and easy to share on Facebook.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-top"><span class="pill hot">AI History</span><span style="font-size:12px;color:#94a3b8;">Dec 05, 2026</span></div>
+          <h3>1951: The Vacuum-Tube Neural Machine (SNARC)</h3>
+          <p>Long before modern GPUs, Marvin Minsky &amp; Dean Edmonds wired 40 artificial neurons out of vacuum tubes and surplus bomber parts. Every breakthrough starts scrappy.</p>
+          <div class="card-foot">
+            <button class="copy-btn" type="button" data-copy="Did you know? Back in 1951, Marvin Minsky &amp; Dean Edmonds built SNARC — a neural network machine made of vacuum tubes and wires that simulated 40 artificial neurons! Read more studio notes &amp; AI guides in my bio ✨ #AIHistory #MiaAI">📋 Copy for Facebook</button>
+            <a href="https://www.youtube.com/@MiaAiVirtual" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:none;">Watch Vlog →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><span class="pill">Studio Workflow</span><span style="font-size:12px;color:#94a3b8;">Dec 04, 2026</span></div>
+          <h3>Local GPU vs Cloud GPU: When Each One Wins</h3>
+          <p>Running Wan 2.2 locally with GGUF Q5_K_M + TeaCache is unbeatable for unlimited experimentation — but ComfyUI Cloud saves hours when you travel with a thin laptop.</p>
+          <div class="card-foot">
+            <button class="copy-btn" type="button" data-copy="Local GPU vs Cloud GPU for AI video in 2026: Wan 2.2 GGUF + TeaCache at home, ComfyUI Cloud on the road. Full VRAM table &amp; node chain is live on Mia's Corner (link in bio) ✨ #Comfyui #AIVideo">📋 Copy for Facebook</button>
+            <a href="guides/local-ai-video-masterclass.html" style="color:#7dd3fc;text-decoration:none;">Read Guide →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><span class="pill amber">Creator Craft</span><span style="font-size:12px;color:#94a3b8;">Dec 03, 2026</span></div>
+          <h3>Why Audio Mixing Matters More Than 4K Video</h3>
+          <p>Viewers forgive soft video, never harsh audio. Mastering voice at -14 LUFS and ducking music to -20 LUFS immediately gives your videos a cinema-grade polish.</p>
+          <div class="card-foot">
+            <button class="copy-btn" type="button" data-copy="Creator secret: viewers forgive soft video, never harsh audio. Master narration at -14 LUFS and duck background music to -20 LUFS! Full 5-min ElevenLabs voice recipe in my bio ✨ #CreatorTips #AudioMixing">📋 Copy for Facebook</button>
+            <a href="guides/elevenlabs-voice-guide.html" style="color:#7dd3fc;text-decoration:none;">Read Guide →</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -356,17 +412,17 @@
       <div class="msg mia">Hey! I'm Mia ✨ Tell me what you're working on and I'll point you straight to the best tool or guide!</div>
     </div>
     <div class="quick-qs">
+      <button type="button">Best local AI video model?</button>
       <button type="button">Best AI voice tool?</button>
-      <button type="button">Run ComfyUI no GPU?</button>
-      <button type="button">Minimalist desk lighting?</button>
-      <button type="button">Travel tech kit?</button>
+      <button type="button">How to write better prompts?</button>
     </div>
     <form id="chat-form" class="chat-form">
-      <input id="chat-input" type="text" placeholder="Ask about AI tools, desk gear, music..." autocomplete="off" />
+      <input id="chat-input" type="text" placeholder="Ask in EN or PT: Wan 2.2, ComfyUI, voice, desk..." autocomplete="off" />
       <button type="submit">Send</button>
     </form>
   </aside>
 
   <script src="app.js"></script>
+  <script src="mia-brain.js"></script>
 </body>
 </html>

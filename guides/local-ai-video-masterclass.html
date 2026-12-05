@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Masterclass: Local AI Video (Wan 2.2 vs LTX-Video vs HunyuanVideo) · Mia's Corner</title>
+  <meta name="description" content="Complete step-by-step guide to running local AI video models (Wan 2.2, LTX-Video, HunyuanVideo) in ComfyUI — VRAM table, GGUF quantization, SageAttention, TeaCache & Cloud fallback." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .vram-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13.5px; }
+    .vram-table th, .vram-table td { text-align: left; padding: 11px 12px; border-bottom: 1px solid rgba(148,163,184,0.18); }
+    .vram-table th { color: #7dd3fc; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .vram-table td { color: #e2e8f0; }
+    .tag-ok { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; background:rgba(52,211,153,0.16); color:#6ee7b7; }
+    .tag-warn { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; background:rgba(245,158,11,0.18); color:#fcd34d; }
+  </style>
+</head>
+<body>
+  <div class="aurora"></div>
+  <canvas id="neural-bg"></canvas>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><img src="../assets/mia-avatar.jpg" alt="Mia" /><span>← Mia's Corner</span></a>
+      <a class="btn-primary" style="padding:9px 16px;font-size:13px;" href="https://www.comfy.org?via=mia-ai" target="_blank" rel="noopener noreferrer sponsored">Run on ComfyUI Cloud →</a>
+    </div>
+  </header>
+
+  <main class="container article-wrap">
+    <div class="eyebrow">🎬 Pro Masterclass · 9 Min Read</div>
+    <h1 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,42px);line-height:1.12;margin-bottom:12px;">The Complete 2026 Guide to Local AI Video: Wan 2.2 vs LTX-Video vs HunyuanVideo</h1>
+    <p class="sec-sub" style="max-width:100%;">Want cinematic AI video without monthly credit walls? Here is the exact hardware breakdown, ComfyUI node chain, GGUF quantization recipe, and speed optimizations I use — plus when to switch to Cloud GPUs.</p>
+    <img class="article-hero" src="../assets/guide-workflow.jpg" alt="Local AI Video Masterclass" />
+
+    <div class="step-card">
+      <h3>1. Which Local Model Fits Your GPU? (Real VRAM Table)</h3>
+      <p>Don't download a 28 GB FP16 checkpoint onto a 12 GB card. Match the model and quantization to your actual VRAM:</p>
+      <table class="vram-table">
+        <thead>
+          <tr><th>Model</th><th>Best For</th><th>Min VRAM (GGUF)</th><th>Speed</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Wan 2.1 / 2.2 (14B I2V)</strong></td><td>Best cinema physics &amp; face stability</td><td>12–16 GB (Q4_K_M / Q6_K)</td><td><span class="tag-warn">Medium</span></td></tr>
+          <tr><td><strong>LTX-Video (2B)</strong></td><td>Ultra-fast drafts &amp; motion tests</td><td>8–12 GB</td><td><span class="tag-ok">Very Fast</span></td></tr>
+          <tr><td><strong>HunyuanVideo</strong></td><td>Rich lighting &amp; human motion</td><td>16–24 GB (FP8 / Q4)</td><td><span class="tag-warn">Heavy</span></td></tr>
+          <tr><td><strong>ComfyUI Cloud</strong></td><td>Full 14B FP8 quality from any laptop</td><td>0 GB (Browser)</td><td><span class="tag-ok">Instant</span></td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:16px;">
+        <a class="btn-primary" href="https://www.comfy.org?via=mia-ai" target="_blank" rel="noopener noreferrer sponsored">🧩 No 16 GB GPU? Launch ComfyUI Cloud →</a>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <h3>2. The Exact ComfyUI Node Chain for Clean Image-to-Video</h3>
+      <p>Start with a razor-sharp still frame (16:9 at <code>832×480</code> or 9:16 at <code>480×832</code> — always multiples of 16), then wire these 5 blocks in order:</p>
+      <div class="prompt-box">
+        <span>Load Image → WanImageToVideo (81 frames @ 16fps) → UnetLoaderGGUF (Q5_K_M) + BlockSwap (18 blocks) → TeaCache (rel_l1_thresh=0.18) → KSampler (20 steps, CFG 5.0, uni_pc) → VAE Decode + 2x RIFE Interpolation (32fps)</span>
+        <button class="copy-btn" type="button">Copy Chain</button>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <h3>3. Speed Boost: Cut Render Time by ~40% Without Losing Quality</h3>
+      <p>Install <strong>SageAttention</strong> + <strong>TeaCache</strong> inside ComfyUI Manager. Keep <code>steps = 20</code>, enable <code>fp8_e4m3fn</code> text encoder offloading to RAM, and upscale to 1080p in a separate pass with <strong>4x-UltraSharp</strong> instead of rendering natively at 1080p (which quadruples VRAM usage).</p>
+    </div>
+
+    <div class="step-card">
+      <h3>4. Director-Grade Motion Prompt Template (Copy &amp; Use)</h3>
+      <p>Local video models hate vague poetry — describe <em>physical camera movement + subject motion + lighting continuity</em>:</p>
+      <div class="prompt-box">
+        <span>Medium cinematic tracking shot, 50mm lens, warm twilight rim light. The subject slowly turns toward the glowing studio monitor as dust motes drift gently through the air; subtle handheld dolly-in, natural micro-expressions, crisp textures, zero morphing.</span>
+        <button class="copy-btn" type="button">Copy Prompt</button>
+      </div>
+    </div>
+
+    <div class="step-card" style="border-color:rgba(56,189,248,0.4);background:linear-gradient(135deg,rgba(56,189,248,0.12),rgba(168,85,247,0.12));">
+      <h3>5. Complete the Video: Studio Narration + Instant Motion</h3>
+      <p>Pair your rendered video clips with warm studio narration from <strong>ElevenLabs</strong> (mixed at -14 LUFS) — or skip local rendering completely for quick social clips with <strong>Higgsfield AI</strong>.</p>
+      <div class="hero-actions" style="margin-top:14px;margin-bottom:0;">
+        <a class="btn-primary" href="https://www.comfy.org?via=mia-ai" target="_blank" rel="noopener noreferrer sponsored">🧩 ComfyUI Cloud →</a>
+        <a class="btn-ghost" href="https://try.elevenlabs.io/u1p0xesps2eb" target="_blank" rel="noopener noreferrer sponsored">🎙️ ElevenLabs Voices →</a>
+        <a class="btn-ghost" href="https://higgsfield.ai?fpr=pedro-9f5ec1" target="_blank" rel="noopener noreferrer sponsored">🎬 Higgsfield AI →</a>
+      </div>
+    </div>
+
+    <footer>
+      <p><strong>Disclosure:</strong> Links to ComfyUI (@comfyui #Comfyui), ElevenLabs, and Higgsfield AI are affiliate links — Mia's Corner may earn a commission at no extra cost to you.</p>
+    </footer>
+  </main>
+  <script src="../app.js"></script>
+</body>
+</html>
